@@ -1,0 +1,121 @@
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+text-decoration: none;
+}
+
+.container {
+width: 100%;
+max-width: 1200px;
+height: 100%;
+margin: 0 auto;
+padding: 0 1%;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-around;
+gap: 2rem;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-image: url(../images/pexels-shvetsa-6664144.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size:cover;
+}
+
+.deck {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-content: center;
+    justify-content: space-around;
+}
+.cards {
+    width: 8rem;
+    height: 11rem;
+   
+    
+}
+
+.inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+   transition: transform .6s;
+   transform-style: preserve-3d; 
+   
+}
+.inner:hover {
+  
+    transition: transform 0.5s;
+}
+.back,
+ .front {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden; 
+}
+
+.back img,
+.front img {
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    
+}
+.front {
+    transform: rotateY(180deg);
+}
+
+.cards:nth-child(2):hover .inner {
+    transform: rotate(540deg) rotateY(540deg) scale(1.75);
+}
+
+@keyframes doubleflip {
+    0% {
+        transform: rotate(0deg) rotateY(1) ;
+    }
+    50% {
+        transform: rotate(540deg) rotateY(180deg) scale(1.75);
+    }
+    100% {
+        transform: rotate(360deg) rotateY(540deg) scale(1.75);
+    }
+    
+}
+.cards:nth-child(1):hover .inner {
+    animation: doubleflip 1s linear forwards;
+
+}
+.cards:nth-child(3):hover .inner {
+  transform: rotateY(540deg) scale(1.75);
+}
+
+
+@media (min-width: 600px) {
+
+
+    .deck {
+        display: flex;
+         justify-content: space-evenly;
+         gap: 0px;
+
+    }
+    .cards {
+       width: 11rem;
+        height: 15rem;
+    }
+    
+   
+}
+    
+
+
